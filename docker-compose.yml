@@ -1,17 +1,22 @@
 services:
   chattiamo:
     image: ghcr.io/erikartaz/chattiamo:latest
-    build: .
     container_name: chattiamo
     restart: unless-stopped
     ports:
       - "3000:3000"
-    env_file:
-      - .env
     environment:
       - NODE_ENV=production
       - PORT=3000
       - DATA_DIR=/app/data
       - TRUST_PROXY=true
+      - SESSION_SECRET=${SESSION_SECRET:?Imposta SESSION_SECRET nelle variabili di ambiente}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-10}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_DISPLAY_NAME=${ADMIN_DISPLAY_NAME:-Amministratore}
     volumes:
-      - ./data:/app/data
+      - chattiamo_data:/app/data
+
+volumes:
+  chattiamo_data:
