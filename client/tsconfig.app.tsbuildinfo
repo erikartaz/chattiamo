@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/adminconsole.tsx","./src/components/changepasswordmodal.tsx","./src/components/chatapp.tsx","./src/components/loginview.tsx","./src/components/themetoggle.tsx","./src/components/voiceplayer.tsx","./src/components/voicerecorder.tsx"],"version":"5.7.3"}
